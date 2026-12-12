@@ -4,7 +4,7 @@
 // Replaces the AstroWind Header, whose actions render inside a hamburger on
 // mobile — an empty menu when links=[] (eng review 7A / outside voice P10).
 import { getHomePermalink } from '~/utils/permalinks';
-import { TECHNICAL_REVIEW_CTA } from '~/navigation';
+import { PRODUCT_REVIEW_CTA } from '~/navigation';
 
 const home = getHomePermalink();
 ---
@@ -12,7 +12,7 @@ const home = getHomePermalink();
 <header class="site-header">
   <div class="site-header-inner">
     <a class="wordmark" href={home} aria-label="Vuldesk — home">VULDESK</a>
-    <a class="header-action" href={`${home}#review`}>{TECHNICAL_REVIEW_CTA}</a>
+    <a class="header-action" href={`${home}#review`}>{PRODUCT_REVIEW_CTA}</a>
   </div>
 </header>
 
@@ -28,6 +28,7 @@ const home = getHomePermalink();
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 0.5rem;
   }
   .wordmark {
     font-family: var(--aw-font-heading), serif;
@@ -62,6 +63,8 @@ const home = getHomePermalink();
     }
     .header-action {
       padding-inline: 0.75rem;
+      font-size: 0.875rem;
+      text-align: center;
     }
   }
 </style>
