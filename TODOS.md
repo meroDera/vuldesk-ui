@@ -57,16 +57,15 @@ contradict that. Governing law is currently implied as Nepal via the Country fie
 
 ---
 
-## 3. Review the remaining moderate and low dependency findings
+## 3. Review the remaining moderate dependency findings
 
-**Current result (2026-11-28):** The security update removes affected versions for all
-33 critical/high Dependabot alert records from the reviewed lockfile. `npm audit`
-reports zero critical/high, seven moderate, and one low finding. GitHub's main-branch
-alerts are reassessed after the updated lockfile is merged.
+On 2026-12-12, after updating `cross-spawn` to 7.1.2 and running a clean install,
+`npm audit` reported 19 moderate findings and no critical, high or low findings.
+GitHub reassesses main-branch alerts after the updated lockfile merges.
 
-**Remaining:** The reviewed advisory records still match `minimatch`,
-`postcss-selector-parser`, and `fast-xml-parser`. Npm also counts affected parent
-packages, so its finding count differs from the advisory count.
+The remaining advisories affect `css-what`, `fast-xml-parser`, `glob`, `minimatch`,
+`postcss-selector-parser` and `terser`. npm also counts affected parent packages,
+so its finding count differs from the advisory count.
 
 **What:** Review compatible parent updates for these lower-severity findings in a
 separate maintenance change. Do not force a typography downgrade or override a
