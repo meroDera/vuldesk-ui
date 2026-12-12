@@ -1,7 +1,7 @@
 {
   "name": "vuldesk-ui",
   "version": "1.0.0",
-  "description": "Vuldesk — Your outside CTO for releases, performance, and cloud costs.",
+  "description": "Vuldesk — Your outside CTO for growing websites and apps.",
   "type": "module",
   "private": true,
   "engines": {

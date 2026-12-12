@@ -208,8 +208,6 @@ function countWords(text) {
   return text.split(' ').filter((word) => word && !['—', '·'].includes(word)).length;
 }
 
-const WORKTABLE_NOTES = /<article\b(?=[^>]*\sclass="[^"]*\bworktable-note\b[^"]*")[^>]*>[\s\S]*?<\/article>/gi;
-
 const indexPath = join(DIST, 'index.html');
 // Missing inputs FAIL — a gate that silently skips is not a gate.
 if (!existsSync(indexPath)) failures.push('[copy] dist/index.html is missing — homepage did not build');
@@ -244,10 +242,7 @@ if (existsSync(indexPath) && existsSync(INVENTORY)) {
   }
 
   const text = visibleText(indexHtml);
-  // Only one worktable note is shown at a time. Count the longest reading
-  // state for the budget, and keep every note in the jargon check below.
-  const noteCounts = [...indexHtml.matchAll(WORKTABLE_NOTES)].map(([note]) => countWords(visibleText(note)));
-  const words = countWords(visibleText(indexHtml.replace(WORKTABLE_NOTES, ' '))) + Math.max(0, ...noteCounts);
+  const words = countWords(text);
   if (words > WORD_BUDGET) {
     failures.push(`[copy] index.html has ${words} visible words (budget ${WORD_BUDGET})`);
   }
@@ -314,9 +309,31 @@ if (!blogEnabled) {
 }
 
 // ── CHECK 7: search and preview metadata ───────────────────────────────────
+// The standalone design preview is noindex. Never ship its crawler settings.
+function robotsDirectives(html) {
+  const tags = html.matchAll(/<meta\b(?=[^>]*\sname="robots")[^>]*\scontent="([^"]*)"/gi);
+  return [...tags].flatMap(([, value]) => value.toLowerCase().split(/[\s,]+/));
+}
+
+const notFoundPath = join(DIST, '404.html');
+if (!existsSync(notFoundPath) || !robotsDirectives(readFileSync(notFoundPath, 'utf8')).includes('noindex')) {
+  failures.push('[meta] 404.html must be marked noindex');
+}
+
 // The chat-link preview is the buyer's step zero (design review D8).
 if (existsSync(indexPath)) {
   const indexHtml = readFileSync(indexPath, 'utf8');
+  const robots = robotsDirectives(indexHtml);
+  if (
+    !robots.includes('index') ||
+    !robots.includes('follow') ||
+    robots.some((tag) => ['none', 'noindex', 'nofollow'].includes(tag))
+  ) {
+    failures.push('[meta] index.html must allow indexing and following links');
+  }
+  if (!/<link\b(?=[^>]*\srel="canonical")[^>]*\shref="https:\/\/www\.vuldesk\.com\/?"/i.test(indexHtml)) {
+    failures.push('[meta] index.html must use the production homepage canonical URL');
+  }
   const ogImg =
     indexHtml.match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i) ||
     indexHtml.match(/<meta[^>]+content="([^"]+)"[^>]+property="og:image"/i);
@@ -469,10 +486,24 @@ if (existsSync(indexPath)) {
   if (/\bhref="https?:\/\/ivf\.vuldesk\.com(?:[/?#][^"]*)?"/i.test(html)) {
     failures.push('[review] index.html links the retired clinic site');
   }
-  for (const section of ['how-we-work', 'review']) {
-    if (!html.includes(`href="#${section}"`) || !html.includes(`id="${section}"`)) {
-      failures.push(`[review] index.html cannot navigate to #${section}`);
+  const section = (id) => html.match(new RegExp(`<section\\b[^>]*\\sid="${id}"[^>]*>[\\s\\S]*?</section>`))?.[0] ?? '';
+  const navigation = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
+  for (const id of ['how-we-work', 'review']) {
+    if (!navigation.includes(`href="#${id}"`) || !section(id)) {
+      failures.push(`[review] index.html cannot navigate to #${id}`);
     }
+  }
+
+  const cta = section('home-intro').match(/<a\b[^>]*\shref="#review"[^>]*>[\s\S]*?<\/a>/)?.[0] ?? '';
+  if (!/free product review/i.test(visibleText(cta))) {
+    failures.push('[review] #home-intro needs a free product review link to #review');
+  }
+  if (!/\b(sample|example)\b/i.test(visibleText(section('owner-work')))) {
+    failures.push('[review] #owner-work must label the booking review as a sample');
+  }
+  const services = visibleText(section('how-we-work'));
+  for (const price of ['From $1,000 USD per sprint', 'From $1,450 USD per month']) {
+    if (!services.includes(price)) failures.push(`[review] #how-we-work is missing "${price}"`);
   }
 
   for (const route of ['terms', 'privacy']) {
@@ -482,19 +513,22 @@ if (existsSync(indexPath)) {
     }
   }
 
-  const section = html.match(/<section\b[^>]*\sid="review"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
-  if (!visibleText(section).includes('contact@vuldesk.com')) {
+  const review = section('review');
+  if (!/\sid="review-email-address"[^>]*>\s*contact@vuldesk\.com\s*</.test(review)) {
     failures.push('[review] index.html does not show the contact address in the review section');
   }
-  const href = section.match(/\shref="(mailto:contact@vuldesk\.com\?[^"]+)"/)?.[1];
-  const draft = href && new URL(href.replace(/&(?:amp|#38|#x26);/gi, '&'));
-  const lines = draft?.searchParams.get('body')?.split('\r\n') ?? [];
-  const prompts = ['[Public link or short description]', '[One thing I want to change]'];
   if (
-    draft?.searchParams.get('subject') !== 'Free technical review' ||
-    !prompts.every((prompt) => lines.includes(prompt))
+    !/<button\b(?=[^>]*\sid="copy-review-email")[^>]*\shidden\b/.test(review) ||
+    !/<\w+\b(?=[^>]*\sid="review-copy-status")[^>]*\srole="status"/.test(review)
   ) {
-    failures.push('[review] index.html is missing the prefilled technical review email');
+    failures.push('[review] #review needs a progressively enhanced copy button and status message');
+  }
+  const href = review.match(/\shref="(mailto:contact@vuldesk\.com\?[^"]+)"/)?.[1];
+  const draft = href && new URL(href.replace(/&(?:amp|#38|#x26);/gi, '&'));
+  const body =
+    'Hi Vuldesk,\r\n\r\nI’d like a free product review. Here’s my product (public link or short description):\r\n\r\n';
+  if (draft?.searchParams.get('subject') !== 'Free product review' || draft?.searchParams.get('body') !== body) {
+    failures.push('[review] #review is missing the prefilled product review email');
   }
 }
 

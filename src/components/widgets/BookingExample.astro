@@ -1,0 +1,320 @@
+<section class="owner-work" id="owner-work" aria-labelledby="owner-work-title">
+  <header>
+    <p class="example-context">Sample free review · Class-booking app</p>
+    <h2 id="owner-work-title">Could the photo wait until after booking?</h2>
+    <p class="sample-note">Someone ready to book might not have a photo handy. Let them reserve a place first.</p>
+  </header>
+
+  <figure class="booking-diagram" aria-labelledby="owner-work-title">
+    <div class="booking-path">
+      <h3 id="current-booking">Current booking path</h3>
+      <ol class="booking-stops" aria-labelledby="current-booking" role="list">
+        <li>
+          <span class="step-mark" aria-hidden="true"><i class="calendar-icon"></i></span>
+          <span>Choose a class</span>
+        </li>
+        <li class="drop-step">
+          <span class="step-mark" aria-hidden="true"><i class="photo-icon"></i></span>
+          <span>Photo required</span>
+          <small>Some may leave</small>
+        </li>
+        <li>
+          <span class="step-mark" aria-hidden="true"><i class="ticket-icon"></i></span>
+          <span>Book a place</span>
+        </li>
+      </ol>
+    </div>
+
+    <div class="booking-path test-path">
+      <h3 id="test-booking">The change we’d test</h3>
+      <ol class="booking-stops" aria-labelledby="test-booking" role="list">
+        <li>
+          <span class="step-mark" aria-hidden="true"><i class="calendar-icon"></i></span>
+          <span>Choose a class</span>
+        </li>
+        <li class="booking-first">
+          <span class="step-mark" aria-hidden="true"><i class="ticket-icon"></i></span>
+          <span>Book a place</span>
+        </li>
+        <li>
+          <span class="step-mark" aria-hidden="true"><i class="photo-icon"></i></span>
+          <span>Add photo later</span>
+        </li>
+      </ol>
+    </div>
+
+    <figcaption class="booking-verdict">
+      <strong>Do more new members book within 7 days?</strong>
+      <p>
+        We’d compare the percentage who book their first class on each path and roll out the change only if it helps.
+      </p>
+    </figcaption>
+  </figure>
+</section>
+
+<style>
+  .owner-work {
+    display: grid;
+    grid-template-columns: minmax(210px, 0.77fr) minmax(0, 1.63fr);
+    align-items: start;
+    gap: 22px clamp(26px, 5vw, 76px);
+    max-width: 1030px;
+    margin-inline: auto;
+    padding-block: clamp(26px, 4vw, 44px) clamp(46px, 5.3vw, 82px);
+    border-top: 1px solid var(--ink);
+    scroll-margin-top: 20px;
+  }
+
+  .example-context {
+    margin-bottom: 12px;
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 620;
+  }
+
+  h2 {
+    max-width: 17ch;
+    font: 500 clamp(31px, 3.3vw, 48px) / 1.03 var(--serif);
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+
+  .sample-note {
+    max-width: 34ch;
+    margin-top: 17px;
+    color: var(--quiet);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .booking-diagram {
+    min-width: 0;
+  }
+
+  h3 {
+    margin-bottom: 16px;
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  .test-path {
+    margin-top: 19px;
+    padding-top: 17px;
+    border-top: 1px solid var(--line);
+  }
+
+  .booking-stops {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 560;
+    line-height: 1.28;
+  }
+
+  li:not(:last-child)::before,
+  li:not(:last-child)::after,
+  .step-mark i::before,
+  .step-mark i::after {
+    content: '';
+    position: absolute;
+    box-sizing: content-box;
+    pointer-events: none;
+  }
+
+  li:not(:last-child)::before {
+    top: 19px;
+    left: calc(50% + 27px);
+    width: calc(100% - 54px);
+    border-top: 1px solid #818d86;
+  }
+
+  li:not(:last-child)::after {
+    top: 16.5px;
+    left: calc(150% - 33px);
+    width: 6px;
+    height: 6px;
+    border: solid #66746c;
+    border-width: 1px 1px 0 0;
+    transform: rotate(45deg);
+  }
+
+  .step-mark {
+    display: grid;
+    place-items: center;
+    width: 41px;
+    height: 39px;
+    margin-bottom: 7px;
+    color: #33453c;
+    background: #e8ece5;
+    border-radius: 5px;
+  }
+
+  .step-mark i {
+    position: relative;
+    border: 1.8px solid currentColor;
+    border-radius: 2px;
+  }
+
+  .calendar-icon {
+    width: 20px;
+    height: 17px;
+  }
+
+  .calendar-icon::before {
+    top: 4px;
+    left: -1px;
+    right: -1px;
+    border-top: 2px solid currentColor;
+  }
+
+  .calendar-icon::after {
+    top: -4px;
+    left: 3px;
+    width: 9px;
+    height: 5px;
+    border-inline: 2px solid currentColor;
+  }
+
+  .photo-icon {
+    width: 22px;
+    height: 15px;
+  }
+
+  .photo-icon::before {
+    top: -5px;
+    left: 4px;
+    width: 8px;
+    height: 3px;
+    border: 1.8px solid currentColor;
+    border-bottom: 0;
+    border-radius: 2px 2px 0 0;
+  }
+
+  .photo-icon::after {
+    top: 2px;
+    left: 5px;
+    width: 6px;
+    height: 6px;
+    border: 1.7px solid currentColor;
+    border-radius: 50%;
+  }
+
+  .step-mark .ticket-icon {
+    width: 24px;
+    height: 15px;
+    border-radius: 3px;
+    transform: rotate(-12deg);
+  }
+
+  .ticket-icon::before {
+    top: 0;
+    bottom: 0;
+    left: 6px;
+    border-left: 1.6px dashed currentColor;
+  }
+
+  .ticket-icon::after {
+    top: 5px;
+    left: 10px;
+    width: 7px;
+    border-top: 1.6px solid currentColor;
+  }
+
+  .drop-step .step-mark {
+    color: #8b3819;
+    background: #fae7dc;
+    border: 1px dashed #aa5939;
+  }
+
+  .drop-step small {
+    margin-top: 4px;
+    color: #893b1f;
+    font-size: 12px;
+    font-weight: 620;
+  }
+
+  .booking-first {
+    color: var(--blue);
+  }
+
+  .booking-first .step-mark {
+    color: var(--blue);
+    background: #e5ebfa;
+    border: 1px solid #9aaed8;
+  }
+
+  .booking-verdict {
+    margin-top: 22px;
+    padding: 11px 15px;
+    border-inline-start: 3px solid var(--blue);
+    background: #edf1f7;
+  }
+
+  .booking-verdict strong {
+    display: block;
+    font-weight: 620;
+    line-height: 1.35;
+  }
+
+  .booking-verdict p {
+    max-width: 61ch;
+    margin-top: 4px;
+    color: #37443e;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  @media (max-width: 780px) {
+    .owner-work {
+      grid-template-columns: 1fr;
+      gap: 23px;
+    }
+
+    h2 {
+      max-width: 23ch;
+    }
+
+    .sample-note {
+      max-width: 49ch;
+      margin-top: 12px;
+      font-size: 15px;
+    }
+  }
+
+  @media (max-width: 710px) {
+    .owner-work {
+      padding-bottom: 34px;
+    }
+  }
+
+  @media (max-width: 470px) {
+    h3 {
+      margin-bottom: 12px;
+    }
+
+    li {
+      padding-inline: 2px;
+      font-size: 13px;
+    }
+
+    .drop-step small {
+      max-width: 100%;
+      text-wrap: balance;
+    }
+
+    .booking-verdict {
+      margin-top: 18px;
+    }
+  }
+</style>

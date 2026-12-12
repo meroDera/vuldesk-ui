@@ -9,9 +9,9 @@ site:
 # Default SEO metadata
 metadata:
   title:
-    default: Outside CTO & Engineering Support | Vuldesk
+    default: Outside CTO for Growing Websites & Apps | Vuldesk
     template: '%s — Vuldesk'
-  description: 'Vuldesk handles releases, performance, and cloud costs for live websites, apps, and internal tools, including ones built with AI. Get a free technical review.'
+  description: 'Vuldesk helps founders win and keep customers by finding, testing and rolling out improvements to websites and apps. Get a free product review.'
   robots:
     index: true
     follow: true
@@ -21,7 +21,7 @@ metadata:
       - url: '~/assets/images/default.png'
         width: 1200
         height: 628
-        alt: 'Vuldesk. Your outside CTO. We handle releases, performance, and cloud costs.'
+        alt: 'Vuldesk. Your outside CTO. Win more customers and keep them coming back.'
     type: website
   twitter:
     handle: '@vuldesk_tech'

@@ -1,116 +1,98 @@
-# Vuldesk design system — the outside CTO worktable
+# Vuldesk design system
 
-The current homepage presents Vuldesk as an outside CTO for owners of live
-websites, apps, and internal tools, including ones built with AI. It covers
-releases, performance, and cloud costs, from planning through rollout.
+The homepage introduces Vuldesk as an outside CTO. Lead with “Win more
+customers and keep them coming back.” Show how the team
+spots where people give up, proposes a change and tests whether it helps.
 
-The homepage layout and palette live in `src/pages/index.astro`; the interactive
-example lives in `src/components/widgets/Worktable.astro`. Shared legal and
-not-found pages retain the earlier set-letter styles from
-`src/components/CustomStyles.astro`. Plans under `docs/designs/` are historical
-references; their old positioning, composition, and test results do not
-describe the current homepage.
+`src/pages/index.astro` defines the page, styling and contact interaction.
+`src/components/widgets/BookingExample.astro` contains the sample review.
+Plans and test results under `docs/designs/` describe earlier versions.
 
 ## Voice and offer
 
-- Speak as "we". The trust band names Kushal and the four-person team;
-  Vuldesk Technologies Private Limited appears in the footer and legal pages.
-  Do not make one-person claims (CHECK 3).
-- Use plain English. CHECK 5 scans the jargon inventory, with deliberate
-  exceptions documented in `JARGON_ALLOW` in `scripts/check-integrity.mjs`.
-- The free technical review costs $0 USD and returns a short written
-  recommendation. The email reply expectation is one business day.
-- Fixed-price sprints start at $999.50 USD. Agree on scope, price, and timeline
-  before work starts; implement one improvement in the buyer's code and
-  accounts, handle rollout, and hand over results and rollback notes.
-- Optional monthly support starts at $1,450 USD per month. Agree on scope and
-  availability before starting. Aim for same-day replies, Monday–Friday;
-  delivery time is agreed for each improvement. Do not imply fixed capacity
-  or 24/7 response.
-- Worktable exchanges are illustrative. The clinic booking project was retired
-  from public proof after the owner reported that its site was broken.
+- Speak as “we” in plain English. Introduce Kushal as founder and identify the
+  team of four. Use Vuldesk Technologies Private Limited in the footer and
+  legal pages.
+- Keep the property example specific. The team built a tool that helped a
+  real estate agency rule out 57 of 118 properties. Keep the retired clinic
+  site out of public proof.
+- A free product review needs only a public link or short description.
+  No login is needed. The team replies within one business day with any
+  questions. The written recommendation follows, with a reason and a way to
+  test it. There is no promised delivery time for that recommendation.
+- A fixed-price sprint starts at $1,000 USD for one improvement. The buyer
+  approves the scope, price and delivery date separately for each sprint.
+  Build in the buyer’s accounts, share a preview, test the change and handle
+  rollout. Hand over the results and steps to undo the change.
+- Optional ongoing support starts at $1,450 USD per month. It covers further
+  tests, releases, speed and cloud costs. Agree on priorities and availability
+  monthly. Aim for same-day replies Monday–Friday. Avoid promising fixed
+  capacity or round-the-clock response.
 
-## Typography
+## Homepage composition
 
-- Homepage display and note messages: **Source Serif 4**
-  (`@fontsource-variable/source-serif-4`), including its italic face for the
-  red hero emphasis.
-- Homepage body, navigation, prices, and controls: **Inter**
-  (`@fontsource-variable/inter`). Shared pages use **Source Sans 3**.
-- Homepage H1 scales from 3rem to 5.25rem on desktop; at ≤720px it uses
-  `clamp(2.35rem, 8.3vw, 4rem)`. Section headings and note messages use fluid
-  sizes. Supporting labels are intentionally smaller than body copy.
-- The homepage resets the root size to 100%; body text is 1rem/1.55.
-  Hero copy is centered and balanced, while service and contact copy is
-  left-aligned. Keep the existing responsive measures rather than applying
-  the shared pages' 720px letter measure to the homepage.
+- Keep the wordmark and “How we work” and “Free review” links visible.
+  Preserve `#home-intro`, `#how-we-work` and `#review` for navigation.
+- Pair Kushal’s square portrait, byline, property example and LinkedIn link
+  with the introduction. Set “Your outside CTO” above the headline. Keep the
+  review link beside the short explanation of what to send and what comes back.
+- Label the class-booking example as a **sample free review**. Show the
+  current path and the proposed test together as ordered lists. The first
+  asks for a photo before booking. The second lets people book first and add
+  a photo later. Compare the share of new members who book their first class
+  within seven days. Keep this a question and avoid implying a measured gain.
+- Use ruled rows under “How we work” with the price and billing unit next to
+  each service. End with the review invitation, email draft and visible address
+  on a pale green background. Keep the address and copy button together.
+- The page is at most 1400px wide, with the introduction and sample limited
+  to 1030px. At 1000px and below, stack the review actions and supporting
+  details. At 780px, stack the sample and each service row. At 710px, stack
+  the main sections and place the small portrait beside its caption.
 
-## Homepage palette
+## Homepage typography and color
 
-Tokens are scoped through `body:has(#home-intro)` in `src/pages/index.astro`.
+Use **Source Serif 4** for the headline and section headings and **Inter** for
+body text, labels, prices and controls. Both come from local Fontsource
+packages. The headline scales from 41px to 69px on desktop and 30px to 56px
+on small screens. Keep headings balanced and body copy left-aligned.
 
-| Token          | Value     | Use                                    |
-| -------------- | --------- | -------------------------------------- |
-| `--home-paper` | `#faf2e4` | page background                        |
-| `--ink`        | `#332016` | primary text                           |
-| `--muted`      | `#665044` | supporting text                        |
-| `--red`        | `#a02d24` | hero emphasis, prices, primary actions |
-| `--rule`       | `#d6c1ac` | section and service-row rules          |
-| `--white`      | `#fff8e9` | action and worktable text              |
+| Use                               | Color     |
+| --------------------------------- | --------- |
+| Page                              | `#f9faf6` |
+| Primary text and main rules       | `#192321` |
+| Supporting text                   | `#4c5753` |
+| Actions, prices and proposed step | `#173dae` |
+| Row dividers                      | `#c6ccc5` |
+| Required photo background         | `#fae7dc` |
+| Measurement question background   | `#edf1f7` |
+| Review section background         | `#e4e9de` |
 
-The review band is `#f3dfc8`. The worktable uses the local decorative
-`worktable.webp` photograph, dark brown caption/control bands (`#452018`), and
-cream notes (`#fff1d2` and `#fffaf0`). The photograph carries no content needed
-to understand the service.
+Keep the homepage palette local. The site uses `theme: 'light:only'`.
 
-The site remains light-only (`theme: 'light:only'`).
+## Contact and accessibility
 
-## Composition and interaction
-
-- Homepage header: wordmark, "How we work", and the review action; non-sticky,
-  with visible links at every viewport. Shared pages use `SiteHeader.astro`.
-- Hero: outside CTO promise, the kinds of products served, and one review CTA.
-- Worktable: overlapping paper notes on a warm photographic surface. Four
-  stages cover the free review, paid sprint, rollout, and monthly support.
-  Previous/next controls reveal one stage at a time. A mobile cue explains
-  that more updates follow.
-- When a stage changes, focus moves to its caption and that caption scrolls
-  into view. With JavaScript unavailable, the first exchange stays readable
-  and interactive controls stay hidden.
-- Trust band: the founder and four-person team.
-- Services: ruled rows for the free review, sprint, and optional support.
-  Prices include USD and the relevant billing unit.
-- Review band: what to send, what happens next, the email CTA, and a selectable
-  address. The copy button appears only when Clipboard API support is present;
-  success or failure is reported through a status element.
-- At ≤720px the notes and review band stack, and the worktable spans the screen.
-  Service rows stack their columns at ≤400px.
-
-The shared layout enables Astro view transitions. Homepage scripts initialize
-on `astro:page-load`, rather than only on the initial document load, and guard
-against duplicate setup. Preserve this when changing either interaction.
-
-## Accessibility
-
-- Use real anchors and buttons, visible `:focus-visible` outlines, and at least
-  44px targets for interactive controls. Primary CTAs are at least 48px high.
-- Retain semantic headings, labeled navigation, and the Worktable stage focus
-  behavior. Hidden notes and controls must remain hidden from assistive
-  technology until shown.
-- Keep text contrast at least 4.5:1 for normal text. Supporting labels run
-  smaller than 16px, so contrast and mobile legibility need visual checking.
-- Keep the visible email fallback: a buyer may have no configured email app,
-  JavaScript, or Clipboard API access. Copy failure must leave the address
-  available for manual selection.
-- Meaningful images need alt text and intrinsic dimensions; the worktable's
-  CSS background is decorative.
+- Use `PRODUCT_REVIEW_CTA`, `CONTACT_EMAIL` and `CONTACT_MAILTO` from
+  `src/navigation.js`. Review links lead to `#review`. “Email Vuldesk” opens a
+  draft with the subject “Free product review” and a single prompt for the
+  product link or description. Shared pages return to `/#review`.
+- Initialize “Copy address” on `astro:page-load` and guard against duplicate
+  listeners after Astro view transitions. If the clipboard write fails, try
+  selecting the address and explain how to copy it manually. Announce feedback
+  with `role="status"`. Without JavaScript, hide the button and keep the
+  address selectable, the email link usable and both booking paths readable.
+- Use semantic headings, labeled navigation, real links and buttons, visible
+  keyboard focus and targets at least 44px high. Primary actions are at least
+  48px high. Aim for at least 4.5:1 contrast for normal text.
+- Keep meaningful alt text and intrinsic dimensions on the portrait. Hide
+  decorative icons and arrows from assistive technology. Preserve the text
+  labels and reading order of both booking paths at every width.
 
 ## Shared-page styles
 
 The earlier set-letter system remains in `CustomStyles.astro` for legal and
-not-found pages: Source Serif 4 display type, Source Sans 3 body type, and
-hierarchy from type, whitespace, and rules. The not-found page uses a 720px
-reading measure; legal pages use `MarkdownLayout.astro`'s `max-w-4xl` container.
+not-found pages. They use Source Serif 4 display type and Source Sans 3 body
+type. The not-found page uses a 720px reading measure. Legal pages use the
+`max-w-4xl` container in `MarkdownLayout.astro`.
 
 | Token      | Value     | Use                    |
 | ---------- | --------- | ---------------------- |
@@ -121,32 +103,22 @@ reading measure; legal pages use `MarkdownLayout.astro`'s `max-w-4xl` container.
 | `--accent` | `#b5502f` | terracotta emphasis    |
 | `--focus`  | `#1a56db` | focus outlines         |
 
-Do not use these shared tokens as the homepage palette specification.
+## Verification and copy changes
 
-## Verification and copy drift
-
-- `npm test` runs full Astro/TypeScript checks, metadata rendering checks, the production build, and
-  `scripts/check-integrity.mjs`.
-  CHECK 1-9 cover internal links, mailto addresses, banned strings, category
-  regression, the 450-word reading-state budget and jargon, blog teardown,
-  search/preview metadata, external proof links, and the homepage review path.
-  Every Worktable stage is scanned for jargon; only the longest stage counts
-  toward the visible word budget. CHECK 9 verifies the section anchors,
-  visible contact address, and prefilled technical-review email prompts.
-- The homepage search title names outside CTO and engineering support. Keep
-  Organization/WebSite structured data factual; legal pages have distinct
-  descriptions, and the not-found page is marked `noindex`.
-- `npm run lint:eslint` is a separate check required by deploy CI. A plain
-  `npm run build` does not run integrity checks.
-- Check the current page on desktop and mobile, stage navigation with a
-  keyboard, copy-address success/failure, and navigation back from shared
-  pages. Build checks do not establish visual quality or screen-reader use.
-- `docs/designs/assets/cold-read-harness.md` supplies a comprehension protocol;
-  its recorded results concern earlier copy and must be rerun for this page.
-- When the offer changes, review the homepage, `src/config.yaml` metadata,
-  `src/assets/images/default.png` and its source
-  `docs/designs/assets/og-card.html`, `src/navigation.js` email draft, package
-  description, README, this file, and any outbound message templates.
-
-CI/deploy behavior and the deferred branch-protection, legal-review, dependency,
-and owner-input work remain documented in README.md and TODOS.md.
+- Run `npm test` for Astro and TypeScript checks, metadata rendering, the
+  production build and integrity checks. Run `npm run lint:eslint` separately.
+  A plain build skips integrity checks. See [README.md](./README.md) for CI.
+- CHECK 5 counts the whole homepage against 450 words, including both booking
+  paths. Jargon exceptions live in `JARGON_ALLOW` in `scripts/check-integrity.mjs`.
+  CHECK 7 covers search and preview metadata. CHECK 9 covers the review path
+  and pricing.
+- Check desktop and mobile layouts, keyboard navigation, email draft contents,
+  copy success and failure, JavaScript disabled and return trips from shared
+  pages. Review the booking lists with a screen reader. The comprehension
+  protocol in `docs/designs/assets/cold-read-harness.md` needs fresh results
+  for the current copy.
+- When the offer changes, review the homepage, `src/config.yaml`, structured
+  data, `src/navigation.js`, package description, README, this file and
+  outbound message templates. Keep the social preview
+  `src/assets/images/default.png`, its alt text and
+  `docs/designs/assets/og-card.html` in sync.
